@@ -24,6 +24,30 @@
           "value": "检验李代数的中心与直和结构能否限制从最小图中识别出的理想。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension zero gives an empty graph and the first alternative holds. Zero summands are allowed. The every-minimal-graph condition has no instance when a summand lacks an admissible basis.",
+        "correspondence": {
+          "conclusion": "Either the graph of the chosen basis has no proper nonempty vertex subset closed under outgoing edges, or there exists an internal direct sum of ideals with trivial centers and this property for every associated minimal graph of each summand.",
+          "correspondence": "The binders for the field, Lie algebra and finite basis preserve the source domain. A disjunction joins the graph condition on the given basis and the existential direct sum with universal component conditions.",
+          "definitions": "Definition 16 and equation (7) describe admissible bases. Algorithm 1 and Definition 28 produce minimal graphs with bracket-output endpoints. Definition 75 specifies outgoing-edge closure.",
+          "hypotheses": "The scalar field has characteristic zero by the opening of Section IV on page 26. The Lie algebra is finite-dimensional with a chosen admissible basis and trivial center.",
+          "reviewer": "site-review-LPXWeHBUDrRYPKV9gvlPwPh5ORmqOxePJwR3dOM378o",
+          "scope": "The target records Conjecture 83 as posed in Section IV.D. Conjectures 80 and 82 are separately numbered and ask about other hypotheses or conclusions. The affine disproof attributed to TrureTuring specializes to the characteristic-zero field of rationals.",
+          "source_statement": "Conjecture 83 on page 48 asks for either the absence of a proper nonempty ideal-graph subset in the given minimal graph or a decomposition with the stated center and graph properties on every component."
+        },
+        "dependencies": "The frozen file imports Mathlib.Algebra.Lie.Abelian and defines admissibility, edges and closure locally. The disproof uses the structurally identical conjectureOver in the fixed TrureTuring module.",
+        "domains": "The typeclasses supply a characteristic-zero field and a Lie algebra over it. Fin-indexed bases witness finite dimension. The direct sum ranges over families of ambient Lie ideals.",
+        "evidence": {
+          "audit_sha256": "e58500d82ad69273116ae38238862366cd91d72b5606a4b55a9adca4148cd303",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2a3dcf6babcac3206e484d567421253404c634ff141d1865e2d1699b25050aa9"
+        },
+        "nonvacuity": "The two-dimensional rational affine Lie algebra is centerless and has an admissible basis with a proper outgoing-closed vertex subset. Its only possible nonzero direct summand is the whole algebra, whose given graph still has that subset.",
+        "preparer": "site-publication-033523448320e15f17e13f34f1d817fd8d49ad02",
+        "reviewer": "site-review-LPXWeHBUDrRYPKV9gvlPwPh5ORmqOxePJwR3dOM378o",
+        "source_sha256": "15b3bc83fad4701183d7da0cd59febb50f36e8e59f04604dd9f8ae10ee4929f6",
+        "target_digest": "e45632512e45a57249963a71ed246f62b09c6826e0a94b04e8b1e7251a7b6e49"
+      },
       "source": {
         "authors": [
           "Tim Heib",
@@ -35,7 +59,7 @@
         "revision": "033523448320e15f17e13f34f1d817fd8d49ad02",
         "sha256": "15b3bc83fad4701183d7da0cd59febb50f36e8e59f04604dd9f8ae10ee4929f6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e45632512e45a57249963a71ed246f62b09c6826e0a94b04e8b1e7251a7b6e49"
     }
   }

@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The rationals satisfy CharZero. A field of positive characteristic cannot satisfy this premise, even though the prior refutation works there too.",
+      "clause": "characteristic-zero",
+      "conclusion": "For every field of characteristic zero, the target asserts the full finite-dimensional statement conjectureOver K.",
+      "definitions": "The Field and CharZero typeclasses specify a field in which the natural-number map is injective, expressing characteristic zero.",
+      "dependencies": "The target uses the Mathlib Field and CharZero classes, with the same field passed to the inner assertion.",
+      "hypotheses": "The characteristic-zero hypothesis applies to the scalar field throughout both alternatives of the conjecture.",
+      "nonvacuity": "The rational field is an allowed instance, and the two-dimensional affine Lie algebra gives an eligible test over it.",
+      "quantifiers": "The target universally binds a field K and a characteristic-zero instance before applying the Lie-algebra assertion over K.",
+      "scope_and_credit": "Section I on page 2 fixes the field notation. The opening of Section IV on page 26 assumes characteristic zero for Conjecture 83.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty basis represents the zero algebra and has no nonempty vertex subsets. The printed conjecture imposes no positive dimension bound.",
+      "clause": "finite-algebra-and-fixed-basis",
+      "conclusion": "Both alternatives are asserted after fixing the algebra and the admissible basis. The first alternative refers to the graph of that very basis.",
+      "definitions": "A Basis (Fin n) K L is a finite vector-space basis of L. Its indices represent the vertices of the associated minimal graph.",
+      "dependencies": "Mathlib provides LieRing, LieAlgebra and Basis. The target defines the graph relation on Fin n by the bracket of the chosen basis.",
+      "hypotheses": "LieRing and LieAlgebra provide the bracket and scalar structure over K. The given basis must satisfy IsAdmissible and the ambient center must be zero.",
+      "nonvacuity": "The basis X,Y of the rational affine Lie algebra with bracket [X,Y] = Y is finite and satisfies the admissibility and center conditions.",
+      "quantifiers": "The carrier, its Lie structures, its dimension index n and its basis b are universally bound. Each admissible b fixes the graph for that case.",
+      "scope_and_credit": "Conjecture 83 in Section IV.D on page 48 fixes an associated minimal graph. Definition 28 on page 14 identifies its vertex count with dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A diagonal bracket is zero. Off the diagonal a nonzero scalar times a basis vector is nonzero, and each zero bracket can use the normalized zero output.",
+      "clause": "admissible-bracket-table",
+      "conclusion": "Every basis bracket equals the coefficient times the indicated basis vector, with the zero vector used when the output index is none.",
+      "definitions": "Option (Fin n) represents an actual output index or the zero sentinel none. Option.elim sends none to the zero vector.",
+      "dependencies": "The local definition uses the Mathlib Lie bracket, scalar multiplication and basis, together with Fin and Option for the indices.",
+      "hypotheses": "The scalar table is antisymmetric and the output table is symmetric. The sentinel occurs exactly at zero coefficients under the normalized convention.",
+      "nonvacuity": "For the affine basis, the off-diagonal coefficients are one and minus one with common output Y. Both diagonal entries use zero and none.",
+      "quantifiers": "The coefficient and output tables are existential witnesses for the fixed basis, with their laws checked on every ordered pair of basis indices.",
+      "scope_and_credit": "Definition 16 and equation (7) on page 7 give the bracket condition and the zero-output convention. Genuine outputs use positive basis indices in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero bracket contributes no edge. A nonzero bracket also gives the reversed-input triple with the same endpoint and opposite coefficient.",
+      "clause": "labeled-directed-edge",
+      "conclusion": "These triples give the full associated edge relation because every nonzero bracket of an admissible basis lands on its unique output basis line.",
+      "definitions": "The local Edge relation identifies the output of the bracket of vectors j and k with a nonzero multiple of vector l.",
+      "dependencies": "The graph relation uses the Mathlib bracket and scalar action on the basis. Linear independence guarantees a unique output index for a nonzero bracket.",
+      "hypotheses": "The coefficient must be nonzero, and the indices come from the same chosen basis. Basis vectors are nonzero.",
+      "nonvacuity": "In the affine basis, the edge from X to Y has label Y, and the edge from Y to itself has label X.",
+      "quantifiers": "For each triple j, k, l of genuine basis indices, an existential scalar witnesses the edge from j to l labeled k.",
+      "scope_and_credit": "Algorithm 1 on page 14 adds both ordered input pairs with the bracket output as their endpoint. Definition 28 identifies graphs built by that algorithm.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty and whole vertex sets are closed. Separate requirements of nonemptiness and properness govern the subset sought in the conjecture.",
+      "clause": "outgoing-edge-closure",
+      "conclusion": "Every directed edge beginning in W has its target in W, expressing closure under outgoing edges.",
+      "definitions": "IdealGraphProperty is the implication from a witnessed directed edge and source membership to endpoint membership in W.",
+      "dependencies": "The closure predicate uses the local Edge relation and set membership over the fixed basis index type Fin n.",
+      "hypotheses": "The implication applies to each edge whose source is in W. Its label can be any vertex in the graph.",
+      "nonvacuity": "The singleton containing Y in the affine graph is closed because its only outgoing edge is a loop at Y.",
+      "quantifiers": "All source, label and endpoint indices are universally bound for the given subset W of the fixed graph.",
+      "scope_and_credit": "Definition 75 on page 43 defines the ideal-graph-property by the absence of any edge from the subset to its complement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero algebra has trivial center. A one-dimensional Lie algebra is abelian and its center is the whole nonzero algebra.",
+      "clause": "trivial-center",
+      "conclusion": "Triviality of the center is a premise of the entire disjunction involving the given graph and the possible decomposition.",
+      "definitions": "LieAlgebra.center is the Lie ideal of central vectors. Its equality to bottom says the zero vector is its only element.",
+      "dependencies": "Mathlib provides LieAlgebra.center and the bottom Lie ideal. The ambient field and Lie structures are those already bound for the graph.",
+      "hypotheses": "The hypothesis concerns the center of the whole algebra L over K and accompanies the admissibility of its fixed basis.",
+      "nonvacuity": "The rational affine example is centerless because bracketing aX + bY with X and with Y detects both coefficients.",
+      "quantifiers": "The trivial-center premise is tested for every ambient Lie algebra that has the chosen admissible basis.",
+      "scope_and_credit": "The sentence preceding alternatives (i) and (ii) of Conjecture 83 on page 48 explicitly assumes trivial center.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty or singleton vertex set has no proper nonempty subset. Graphs with two or more vertices may or may not have such a set.",
+      "clause": "first-alternative",
+      "conclusion": "The left side of the disjunction excludes every proper nonempty closed subset of the chosen graph.",
+      "definitions": "A subset of Fin n is proper when it differs from Set.univ. HasProperIdealGraphSubset combines that test with nonemptiness and outgoing-edge closure.",
+      "dependencies": "The target uses the locally defined IdealGraphProperty and Mathlib sets. The same basis b passes from the hypotheses to the subset predicate.",
+      "hypotheses": "The algebra must be centerless and the actual basis used for the graph must be admissible before either alternative is asserted.",
+      "nonvacuity": "The singleton of Y in the rational affine graph satisfies the existential predicate, making the first alternative false in that instance.",
+      "quantifiers": "The first alternative negates the existence of one subset W satisfying all three conditions in the graph of the already fixed basis.",
+      "scope_and_credit": "Alternative (i) of Conjecture 83 on page 48 is the assertion about the given graph and the exact same three subset conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No finite index restriction is imposed. Finite dimension allows only finitely many nonzero summands, and adding zero components does not affect the direct sum.",
+      "clause": "internal-direct-sum",
+      "conclusion": "The decomposition provides a direct sum as Lie algebras over K because its summands are ideals and their underlying submodules form an internal direct sum.",
+      "definitions": "DirectSum.IsInternal makes the additive direct-sum map of the underlying submodules bijective, giving independence and spanning. The submodules carry the Lie ideal structure.",
+      "dependencies": "Mathlib provides LieIdeal, its underlying submodule and DirectSum.IsInternal. Ideals provide the inherited Lie structures used to state the component conditions.",
+      "hypotheses": "The same family must consist of genuine ideals of L and satisfy the conditions on all components. Distinct independent ideals commute since their mutual bracket lies in their intersection.",
+      "nonvacuity": "The direct sum of two copies of the rational traceless two-by-two matrix Lie algebra is an algebra with an admissible basis and an internal decomposition into two simple ideals.",
+      "quantifiers": "The right alternative existentially chooses an index type J and a family I of ambient ideals. Decidable equality on J can be chosen classically.",
+      "scope_and_credit": "Alternative (ii) on page 48 uses a Lie algebra direct sum with components indexed by J. The images of external Lie direct-sum factors are internal ideals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero summand meets both conditions. If a summand admits no minimal graph, the universal graph condition is vacuous, as it is in the statement on page 48.",
+      "clause": "all-minimal-graphs-of-each-summand",
+      "conclusion": "Each summand is centerless and each of its associated minimal graphs lacks a proper nonempty outgoing-closed vertex subset.",
+      "definitions": "The component is the Lie ideal I j with its inherited bracket. Its minimal graph is generated from any admissible finite basis of I j.",
+      "dependencies": "The type of I j carries its inherited Lie-algebra structure. The target reuses IsAdmissible and HasProperIdealGraphSubset on each component basis.",
+      "hypotheses": "The center equality is unconditional for each selected summand. The assertion about a basis c is conditioned on admissibility of c.",
+      "nonvacuity": "A simple centerless summand with an admissible basis meets the graph condition because a proper nonempty outgoing-closed subset would span a nonzero proper ideal.",
+      "quantifiers": "For every index j the summand must have zero center. For that same index, every finite basis c satisfying IsAdmissible is tested.",
+      "scope_and_credit": "Alternative (ii) of Conjecture 83 on page 48 requires every minimal graph of each component and its trivial center. Lemma 74 on page 43 relates closed sets to ideals.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2a3dcf6babcac3206e484d567421253404c634ff141d1865e2d1699b25050aa9",
+  "repository": "lean4human/L4H-20261209-090341-BAFA-HeibBruschiConjecture83CenterlessMinimalGraphs",
+  "reviewer_operation": "site-review-LPXWeHBUDrRYPKV9gvlPwPh5ORmqOxePJwR3dOM378o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript covers the field convention from Section IV, the fixed admissible finite basis, its graph with labeled bracket edges, and the ambient center assumption. The left alternative rules out every proper nonempty outgoing-closed subset of the given graph. The right alternative asks for an internal direct sum of Lie ideals with trivial centers whose every admissible finite basis yields the required graph property. The Lean target preserves the positive disjunction and binds characteristic zero before either alternative. The prior disproof is credited separately.",
+  "source_digest": "15b3bc83fad4701183d7da0cd59febb50f36e8e59f04604dd9f8ae10ee4929f6",
+  "target_id": "proposition"
+}

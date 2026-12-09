@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(K\\) be an arbitrary field of characteristic zero",
+      "id": "characteristic-zero",
+      "lean_fragment": "def wishpool_target_prop : Prop := ∀ (K : Type) [Field K] [CharZero K], HeibBruschi83.conjectureOver K",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a finite-dimensional Lie algebra over \\(K\\) with \\(Z(\\mathfrak g)=\\{0\\}\\). Fix a basis \\(x_1,\\ldots,x_n\\) satisfying Eq. (7) and let \\(G=(V,E)\\) be its associated minimal graph.",
+      "id": "finite-algebra-and-fixed-basis",
+      "lean_fragment": "  ∀ (L : Type) [LieRing L] [LieAlgebra K L] (n : ℕ) (b : Basis (Fin n) K L),\n    HeibBruschi83.IsAdmissible b → LieAlgebra.center K L = ⊥ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The basis in Eq. (7) satisfies \\([x_j,x_k]=\\alpha_{jk}x_{\\delta(j,k)}\\), where \\(\\alpha_{jk}=-\\alpha_{kj}\\), \\(\\delta\\) is symmetric and \\(x_0=0\\), with \\(\\delta(j,k)=0\\) exactly when \\(\\alpha_{jk}=0\\).",
+      "id": "admissible-bracket-table",
+      "lean_fragment": "def HeibBruschi83.IsAdmissible {n : ℕ} (b : Basis (Fin n) K L) : Prop :=\n  ∃ (α : Fin n → Fin n → K) (δ : Fin n → Fin n → Option (Fin n)),\n    (∀ j k, α j k = -α k j) ∧ (∀ j k, δ j k = δ k j) ∧\n    (∀ j k, δ j k = none ↔ α j k = 0) ∧\n    ∀ j k, ⁅b j, b k⁆ = α j k • (δ j k).elim 0 b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Whenever \\([x_j,x_k]=\\kappa x_\\ell\\) for some \\(\\kappa\\in K^\\times\\), the graph has the directed edge from \\(v_j\\) to \\(v_\\ell\\) labeled \\(v_k\\).",
+      "id": "labeled-directed-edge",
+      "lean_fragment": "def HeibBruschi83.Edge {n : ℕ} (b : Basis (Fin n) K L) (j k l : Fin n) : Prop :=\n  ∃ κ : K, κ ≠ 0 ∧ ⁅b j, b k⁆ = κ • b l",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subset \\(W\\subseteq V\\) has the ideal-graph-property when every edge starting in \\(W\\) ends in \\(W\\).",
+      "id": "outgoing-edge-closure",
+      "lean_fragment": "def HeibBruschi83.IdealGraphProperty {n : ℕ} (b : Basis (Fin n) K L)\n    (W : Set (Fin n)) : Prop :=\n  ∀ j k l, HeibBruschi83.Edge b j k l → j ∈ W → l ∈ W",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a finite-dimensional Lie algebra over \\(K\\) with \\(Z(\\mathfrak g)=\\{0\\}\\).",
+      "id": "trivial-center",
+      "lean_fragment": "    HeibBruschi83.IsAdmissible b → LieAlgebra.center K L = ⊥ →\n      ¬ HeibBruschi83.HasProperIdealGraphSubset b ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The chosen graph \\(G\\) has no proper nonempty vertex subset with the ideal-graph-property.",
+      "id": "first-alternative",
+      "lean_fragment": "def HeibBruschi83.HasProperIdealGraphSubset {n : ℕ} (b : Basis (Fin n) K L) : Prop :=\n  ∃ W : Set (Fin n), W.Nonempty ∧ W ≠ Set.univ ∧ HeibBruschi83.IdealGraphProperty b W\n\n/-- Conjecture 83 over the field `K`, with an internal direct sum of Lie ideals. -/\ndef HeibBruschi83.conjectureOver (K : Type) [Field K] : Prop :=\n  ∀ (L : Type) [LieRing L] [LieAlgebra K L] (n : ℕ) (b : Basis (Fin n) K L),\n    HeibBruschi83.IsAdmissible b → LieAlgebra.center K L = ⊥ →\n      ¬ HeibBruschi83.HasProperIdealGraphSubset b ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lie algebra has an internal direct-sum decomposition \\(\\mathfrak g=\\bigoplus_{j\\in J}\\mathfrak g_j\\) into Lie ideals",
+      "id": "internal-direct-sum",
+      "lean_fragment": "      ¬ HeibBruschi83.HasProperIdealGraphSubset b ∨\n      ∃ (J : Type) (_ : DecidableEq J) (I : J → LieIdeal K L),\n        DirectSum.IsInternal (fun j => ((I j : LieSubalgebra K L).toSubmodule)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that \\(Z(\\mathfrak g_j)=\\{0\\}\\) for each \\(j\\), and every minimal graph associated with each \\(\\mathfrak g_j\\) has no proper nonempty vertex subset with the ideal-graph-property.",
+      "id": "all-minimal-graphs-of-each-summand",
+      "lean_fragment": "        ∀ j, LieAlgebra.center K (I j) = ⊥ ∧\n          ∀ (m : ℕ) (c : Basis (Fin m) K (I j)), HeibBruschi83.IsAdmissible c →\n            ¬ HeibBruschi83.HasProperIdealGraphSubset c",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-033523448320e15f17e13f34f1d817fd8d49ad02",
+  "reading": {
+    "en": {
+      "contribution": "The source poses an inclusive disjunction about the chosen graph of a centerless Lie algebra and a possible decomposition into centerless ideals with the required property for every minimal graph. The candidate Lean proof disproves that disjunction over the rationals.",
+      "credit": "Tim Heib and David Edward Bruschi posed Conjecture 83 in arXiv:2601.16161v1, page 48. The two-dimensional affine disproof is formalized in TrureTuring at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+      "motivation": "Section IV.D asks how a trivial center constrains ideals visible in a minimal graph and how failure of graph connectivity relates to a direct sum of ideals.",
+      "statement": "Let \\(K\\) be an arbitrary field of characteristic zero and \\(\\mathfrak g\\) a finite-dimensional Lie algebra over \\(K\\) with \\(Z(\\mathfrak g)=\\{0\\}\\). Fix a basis \\(x_1,\\ldots,x_n\\) satisfying Eq. (7) and let \\(G=(V,E)\\) be its associated minimal graph. Whenever \\([x_j,x_k]=\\kappa x_\\ell\\) for some \\(\\kappa\\in K^\\times\\), the graph has the directed edge from \\(v_j\\) to \\(v_\\ell\\) labeled \\(v_k\\). A subset \\(W\\subseteq V\\) has the ideal-graph-property when every edge starting in \\(W\\) ends in \\(W\\).\n\nDoes at least one of the following conclusions always hold?\n\n1. The chosen graph \\(G\\) has no proper nonempty vertex subset with the ideal-graph-property.\n2. The Lie algebra has an internal direct-sum decomposition \\(\\mathfrak g=\\bigoplus_{j\\in J}\\mathfrak g_j\\) into Lie ideals such that \\(Z(\\mathfrak g_j)=\\{0\\}\\) for each \\(j\\), and every minimal graph associated with each \\(\\mathfrak g_j\\) has no proper nonempty vertex subset with the ideal-graph-property.",
+      "title": "Heib–Bruschi Conjecture 83 on minimal graphs of Lie algebras with trivial center"
+    },
+    "zh": {
+      "contribution": "原题断言所选最小图的顶点集没有对出边封闭的非空真子集，或李代数能分解为中心平凡且每个关联最小图都满足此条件的李理想。候选 Lean 解答在有理数域否证该析取。",
+      "credit": "Tim Heib 与 David Edward Bruschi 在 arXiv:2601.16161v1 第 48 页提出猜想 83。TrureTuring 在固定提交 837f9c718ae0607cf45876459311ba4677717d22 中形式化二维仿射反例。",
+      "motivation": "论文第 IV.D 节研究中心平凡的李代数中，关联最小图能显现哪些理想，以及图的连通性与李理想直和分解有何关系。",
+      "statement": "设 \\(K\\) 为任意特征零域，\\(\\mathfrak g\\) 为 \\(K\\) 上的有限维李代数，且 \\(Z(\\mathfrak g)=\\{0\\}\\)。任取满足式 (7) 的一组基 \\(x_1,\\ldots,x_n\\)，令 \\(G=(V,E)\\) 为其关联的最小图。每当 \\([x_j,x_k]=\\kappa x_\\ell\\) 且 \\(\\kappa\\in K^\\times\\) 时，图中有一条从 \\(v_j\\) 指向 \\(v_\\ell\\)、标记为 \\(v_k\\) 的有向边。若每条起点在 \\(W\\subseteq V\\) 中的边，其终点也在 \\(W\\) 中，则称 \\(W\\) 具有理想图性质。\n\n下列两个结论是否总有至少一个成立？\n\n1. 所选图 \\(G\\) 的顶点集没有具有理想图性质的非空真子集。\n2. \\(\\mathfrak g\\) 可分解为李理想的内部直和 \\(\\mathfrak g=\\bigoplus_{j\\in J}\\mathfrak g_j\\)，使得每个分量的中心均为 \\(Z(\\mathfrak g_j)=\\{0\\}\\)，且每个分量的每一个关联最小图的顶点集都没有具有理想图性质的非空真子集。",
+      "title": "Heib–Bruschi 猜想 83：中心平凡的李代数的最小图"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-090341-BAFA-HeibBruschiConjecture83CenterlessMinimalGraphs",
+  "review_scope": {
+    "boundary_cases": "Dimension zero gives an empty graph and the first alternative holds. Zero summands are allowed. The every-minimal-graph condition has no instance when a summand lacks an admissible basis.",
+    "correspondence": {
+      "conclusion": "Either the graph of the chosen basis has no proper nonempty vertex subset closed under outgoing edges, or there exists an internal direct sum of ideals with trivial centers and this property for every associated minimal graph of each summand.",
+      "correspondence": "The binders for the field, Lie algebra and finite basis preserve the source domain. A disjunction joins the graph condition on the given basis and the existential direct sum with universal component conditions.",
+      "definitions": "Definition 16 and equation (7) describe admissible bases. Algorithm 1 and Definition 28 produce minimal graphs with bracket-output endpoints. Definition 75 specifies outgoing-edge closure.",
+      "hypotheses": "The scalar field has characteristic zero by the opening of Section IV on page 26. The Lie algebra is finite-dimensional with a chosen admissible basis and trivial center.",
+      "reviewer": "site-review-LPXWeHBUDrRYPKV9gvlPwPh5ORmqOxePJwR3dOM378o",
+      "scope": "The target records Conjecture 83 as posed in Section IV.D. Conjectures 80 and 82 are separately numbered and ask about other hypotheses or conclusions. The affine disproof attributed to TrureTuring specializes to the characteristic-zero field of rationals.",
+      "source_statement": "Conjecture 83 on page 48 asks for either the absence of a proper nonempty ideal-graph subset in the given minimal graph or a decomposition with the stated center and graph properties on every component."
+    },
+    "dependencies": "The frozen file imports Mathlib.Algebra.Lie.Abelian and defines admissibility, edges and closure locally. The disproof uses the structurally identical conjectureOver in the fixed TrureTuring module.",
+    "domains": "The typeclasses supply a characteristic-zero field and a Lie algebra over it. Fin-indexed bases witness finite dimension. The direct sum ranges over families of ambient Lie ideals.",
+    "nonvacuity": "The two-dimensional rational affine Lie algebra is centerless and has an admissible basis with a proper outgoing-closed vertex subset. Its only possible nonzero direct summand is the whole algebra, whose given graph still has that subset.",
+    "preparer": "site-publication-033523448320e15f17e13f34f1d817fd8d49ad02",
+    "reviewer": "site-review-LPXWeHBUDrRYPKV9gvlPwPh5ORmqOxePJwR3dOM378o",
+    "source_sha256": "15b3bc83fad4701183d7da0cd59febb50f36e8e59f04604dd9f8ae10ee4929f6",
+    "target_digest": "e45632512e45a57249963a71ed246f62b09c6826e0a94b04e8b1e7251a7b6e49"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tim Heib",
+      "David Edward Bruschi"
+    ],
+    "locator": "§IV.D, Conjecture 83, p. 48. Characteristic-zero hypothesis in §IV, p. 26. Field notation in §I, p. 2. Definition 16 and Eq. (7), p. 7. Algorithm 1 and Definition 28, p. 14. Definition 75, p. 43.",
+    "path": "README.md",
+    "prior_credit": "Heib and Bruschi state the conjecture in §IV.D. TrureTuring refutes it using the two-dimensional affine Lie algebra over each field. The basis with [X,Y] = Y gives a proper vertex subset with the ideal-graph-property, and every nonzero ideal contains Y, ruling out any decomposition into two or more nonzero ideals.",
+    "revision": "033523448320e15f17e13f34f1d817fd8d49ad02",
+    "sha256": "15b3bc83fad4701183d7da0cd59febb50f36e8e59f04604dd9f8ae10ee4929f6"
+  },
+  "source_digest": "15b3bc83fad4701183d7da0cd59febb50f36e8e59f04604dd9f8ae10ee4929f6",
+  "sources": {
+    "README.md": {
+      "sha256": "15b3bc83fad4701183d7da0cd59febb50f36e8e59f04604dd9f8ae10ee4929f6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Lie.Abelian\n\nopen Module\n\nvariable {K L : Type} [Field K] [LieRing L] [LieAlgebra K L]\n\n/- The definitions follow TrureTuring's HeibBruschiCenterlessIdealGraphRefutation\n   at 837f9c718ae0607cf45876459311ba4677717d22 (Apache-2.0). -/\n\n/-- Definition 16 and Eq. (7). `none` represents the zero output index. -/\ndef HeibBruschi83.IsAdmissible {n : ℕ} (b : Basis (Fin n) K L) : Prop :=\n  ∃ (α : Fin n → Fin n → K) (δ : Fin n → Fin n → Option (Fin n)),\n    (∀ j k, α j k = -α k j) ∧ (∀ j k, δ j k = δ k j) ∧\n    (∀ j k, δ j k = none ↔ α j k = 0) ∧\n    ∀ j k, ⁅b j, b k⁆ = α j k • (δ j k).elim 0 b\n\n/-- Algorithm 1. An edge from `j` to `l` with label `k`. -/\ndef HeibBruschi83.Edge {n : ℕ} (b : Basis (Fin n) K L) (j k l : Fin n) : Prop :=\n  ∃ κ : K, κ ≠ 0 ∧ ⁅b j, b k⁆ = κ • b l\n\n/-- Definition 75. Every edge starting in `W` also ends in `W`. -/\ndef HeibBruschi83.IdealGraphProperty {n : ℕ} (b : Basis (Fin n) K L)\n    (W : Set (Fin n)) : Prop :=\n  ∀ j k l, HeibBruschi83.Edge b j k l → j ∈ W → l ∈ W\n\ndef HeibBruschi83.HasProperIdealGraphSubset {n : ℕ} (b : Basis (Fin n) K L) : Prop :=\n  ∃ W : Set (Fin n), W.Nonempty ∧ W ≠ Set.univ ∧ HeibBruschi83.IdealGraphProperty b W\n\n/-- Conjecture 83 over the field `K`, with an internal direct sum of Lie ideals. -/\ndef HeibBruschi83.conjectureOver (K : Type) [Field K] : Prop :=\n  ∀ (L : Type) [LieRing L] [LieAlgebra K L] (n : ℕ) (b : Basis (Fin n) K L),\n    HeibBruschi83.IsAdmissible b → LieAlgebra.center K L = ⊥ →\n      ¬ HeibBruschi83.HasProperIdealGraphSubset b ∨\n      ∃ (J : Type) (_ : DecidableEq J) (I : J → LieIdeal K L),\n        DirectSum.IsInternal (fun j => ((I j : LieSubalgebra K L).toSubmodule)) ∧\n        ∀ j, LieAlgebra.center K (I j) = ⊥ ∧\n          ∀ (m : ℕ) (c : Basis (Fin m) K (I j)), HeibBruschi83.IsAdmissible c →\n            ¬ HeibBruschi83.HasProperIdealGraphSubset c\n\n/-- Heib–Bruschi Conjecture 83, arXiv:2601.16161v1, §IV.D, p. 48. -/\ndef wishpool_target_prop : Prop := ∀ (K : Type) [Field K] [CharZero K], HeibBruschi83.conjectureOver K\n",
+    "state": "preparing",
+    "target_digest": "e45632512e45a57249963a71ed246f62b09c6826e0a94b04e8b1e7251a7b6e49"
+  },
+  "target_id": "proposition"
+}
