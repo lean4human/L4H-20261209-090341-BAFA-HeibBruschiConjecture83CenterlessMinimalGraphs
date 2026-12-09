@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-090341-BAFA-HeibBruschiConjecture83CenterlessMinimalGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(K\\) be an arbitrary field of characteristic zero and \\(\\mathfrak g\\) a finite-dimensional Lie algebra over \\(K\\) with \\(Z(\\mathfrak g)=\\{0\\}\\). Fix a basis \\(x_1,\\ldots,x_n\\) satisfying Eq. (7) and let \\(G=(V,E)\\) be its associated minimal graph. Whenever \\([x_j,x_k]=\\kappa x_\\ell\\) for some \\(\\kappa\\in K^\\times\\), the graph has the directed edge from \\(v_j\\) to \\(v_\\ell\\) labeled \\(v_k\\). A subset \\(W\\subseteq V\\) has the ideal-graph-property when every edge starting in \\(W\\) ends in \\(W\\).\n\nDoes at least one of the following conclusions always hold?\n\n1. The chosen graph \\(G\\) has no proper nonempty vertex subset with the ideal-graph-property.\n2. The Lie algebra has an internal direct-sum decomposition \\(\\mathfrak g=\\bigoplus_{j\\in J}\\mathfrak g_j\\) into Lie ideals such that \\(Z(\\mathfrak g_j)=\\{0\\}\\) for each \\(j\\), and every minimal graph associated with each \\(\\mathfrak g_j\\) has no proper nonempty vertex subset with the ideal-graph-property.",
+          "title": "Heib–Bruschi Conjecture 83 on minimal graphs of Lie algebras with trivial center",
+          "value": "Tests whether the center and direct-sum structure of a Lie algebra constrain the ideals detectable from its minimal graphs."
+        },
+        "zh": {
+          "statement": "设 \\(K\\) 为任意特征零域，\\(\\mathfrak g\\) 为 \\(K\\) 上的有限维李代数，且 \\(Z(\\mathfrak g)=\\{0\\}\\)。任取满足式 (7) 的一组基 \\(x_1,\\ldots,x_n\\)，令 \\(G=(V,E)\\) 为其关联的最小图。每当 \\([x_j,x_k]=\\kappa x_\\ell\\) 且 \\(\\kappa\\in K^\\times\\) 时，图中有一条从 \\(v_j\\) 指向 \\(v_\\ell\\)、标记为 \\(v_k\\) 的有向边。若每条起点在 \\(W\\subseteq V\\) 中的边，其终点也在 \\(W\\) 中，则称 \\(W\\) 具有理想图性质。\n\n下列两个结论是否总有至少一个成立？\n\n1. 所选图 \\(G\\) 的顶点集没有具有理想图性质的非空真子集。\n2. \\(\\mathfrak g\\) 可分解为李理想的内部直和 \\(\\mathfrak g=\\bigoplus_{j\\in J}\\mathfrak g_j\\)，使得每个分量的中心均为 \\(Z(\\mathfrak g_j)=\\{0\\}\\)，且每个分量的每一个关联最小图的顶点集都没有具有理想图性质的非空真子集。",
+          "title": "Heib–Bruschi 猜想 83：中心平凡的李代数的最小图",
+          "value": "检验李代数的中心与直和结构能否限制从最小图中识别出的理想。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tim Heib",
+          "David Edward Bruschi"
+        ],
+        "locator": "§IV.D, Conjecture 83, p. 48. Characteristic-zero hypothesis in §IV, p. 26. Field notation in §I, p. 2. Definition 16 and Eq. (7), p. 7. Algorithm 1 and Definition 28, p. 14. Definition 75, p. 43.",
+        "path": "README.md",
+        "prior_credit": "Heib and Bruschi state the conjecture in §IV.D. TrureTuring refutes it using the two-dimensional affine Lie algebra over each field. The basis with [X,Y] = Y gives a proper vertex subset with the ideal-graph-property, and every nonzero ideal contains Y, ruling out any decomposition into two or more nonzero ideals.",
+        "revision": "033523448320e15f17e13f34f1d817fd8d49ad02",
+        "sha256": "15b3bc83fad4701183d7da0cd59febb50f36e8e59f04604dd9f8ae10ee4929f6"
+      },
+      "state": "preparing",
+      "target_digest": "e45632512e45a57249963a71ed246f62b09c6826e0a94b04e8b1e7251a7b6e49"
+    }
+  }
 }
